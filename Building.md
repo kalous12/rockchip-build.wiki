@@ -8,6 +8,19 @@ udev dosfstools uuid-runtime git-lfs device-tree-compiler python2 python3 \
 python-is-python3 fdisk bc
 ```
 
+And you need to install genimage
+
+```
+apt-get install pkg-config genext2fs libconfuse-dev 
+git clone https://github.com/pengutronix/genimage.git
+cd genimage
+./autogen.sh
+./configure CFLAGS='-g -O0' --prefix=/usr
+make install 
+which genimage
+```
+
+
 To checkout the source and build:
 
 ```
