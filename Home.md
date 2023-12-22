@@ -13,7 +13,7 @@
 ### emmc烧录
 ### 其他系统的烧录
 
-## 功能演示
+## 系统演示
 加急编写中....
 ### mpp功能演示
 ### ffmpeg演示
@@ -29,6 +29,10 @@
 ## 未来计划
 
 * [Plan](https://github.com/kalous12/rockchip-build/wiki/plan)
+
+## 系统优点
+
+## 系统缺点
 
 ## 寄语
 

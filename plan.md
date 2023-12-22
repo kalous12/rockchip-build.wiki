@@ -1,7 +1,7 @@
 # **plan**
 
 ## uboot
-- [ ] u-boot 自动识别设备id 选择不同的设备树启动设备
+- [x] u-boot 自动识别设备id 选择不同的设备树启动设备
 - [ ] u-boot 自动加载图片
 
 ## kernel
