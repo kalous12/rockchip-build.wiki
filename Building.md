@@ -1,4 +1,8 @@
+系统需求：
 
+1. Ubuntu 20.04 or 22.04
+2. 4G RAM
+5. 30G 存储
 
 To to set up the build environment, please use a Ubuntu 20.04 or 22.04 machine, then install the below packages:
 
@@ -20,13 +24,4 @@ cd genimage
 ./configure CFLAGS='-g -O0' --prefix=/usr
 make install 
 which genimage
-```
-
-
-To checkout the source and build:
-
-```
-git clone https://github.com/kalous12/rockchip-build.git
-cd rockchip-build
-sudo ./build.sh --board=lubancat2
 ```
