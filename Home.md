@@ -73,25 +73,25 @@ sudo ./build.sh --board=lubancat4
    
 ----
 
-![rufus-1](picture\sd-burn\rufus-1.png "rufus-1")
+![rufus-1](picture/sd-burn/rufus-1.png "rufus-1")
 
 4. 选择镜像
    
 ---
 
-![rufus-2](picture\sd-burn\rufus-2.png "rufus-2")
+![rufus-2](picture/sd-burn/rufus-2.png "rufus-2")
 
 5. 下载镜像
    
 ---
 
-![rufus-3](picture\sd-burn\rufus-3.png "rufus-3")
+![rufus-3](picture/sd-burn/rufus-3.png "rufus-3")
 
 6. 烧录成功
 ----
 烧录成功后就可以看到下面的情况(sd卡被格式化成两个分区，分区1是BOOT分区，能正常打开，分区2是文件系统分区不能直接打开)
 
-![file](picture\sd-burn\file.png "file")
+![file](picture/sd-burn/file.png "file")
 
 
 7. boot分区内容物如下
@@ -114,24 +114,24 @@ sudo ./build.sh --board=lubancat4
 2. 解压镜像
 3. 打开``DriverAssitant_v5.11.zip``软件，先卸载驱动
 
-![DriverAssitant-1](picture\emmc-burn\DriverAssitant-1.png "DriverAssitant-1")
+![DriverAssitant-1](picture/emmc-burn/DriverAssitant-1.png "DriverAssitant-1")
 
 4. 然后重新安装驱动
 
-![DriverAssitant-2](picture\emmc-burn\DriverAssitant-2.png "DriverAssitant-2")
+![DriverAssitant-2](picture/emmc-burn/DriverAssitant-2.png "DriverAssitant-2")
 
 5. 让板子进入maskrom模式 （如果不懂，去鲁班猫快速使用手册中烧录镜像的章节中学习）
 6. 下载并解压``RKDevTool_v3.15_for_window.zip``
 
-![emmc-burn-1](picture\emmc-burn\emmc-burn-1.png "emmc-burn-1")
+![emmc-burn-1](picture/emmc-burn/emmc-burn-1.png "emmc-burn-1")
 
 7. 选取对应的文件（miniloader）
    
-![emmc-burn-2](picture\emmc-burn\emmc-burn-2.png "emmc-burn-2")
+![emmc-burn-2](picture/emmc-burn/emmc-burn-2.png "emmc-burn-2")
 
 8. 选取镜像
 
-![emmc-burn-3](picture\emmc-burn\emmc-burn-3.png "emmc-burn-3")
+![emmc-burn-3](picture/emmc-burn/emmc-burn-3.png "emmc-burn-3")
    
 9.  点击``执行``进行烧录
 
