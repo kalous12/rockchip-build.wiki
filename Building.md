@@ -1,4 +1,4 @@
-系统需求：
+## 系统需求：
 
 1. Ubuntu 20.04 or 22.04
 2. 4G RAM
@@ -25,3 +25,31 @@ cd genimage
 make install 
 which genimage
 ```
+
+## 系统构建
+
+构建前请完成环境的构建
+
+### rk3568 - debian12系统构建
+
+To checkout the source and build:
+
+```
+git clone https://github.com/kalous12/rockchip-build.git 
+cd rockchip-build
+sudo ./build.sh --board=lubancat2
+```
+
+### rk3588 - debian12系统构建
+
+To checkout the source and build:
+
+```
+git clone https://github.com/kalous12/rockchip-build.git
+cd rockchip-build
+sudo ./build.sh --board=lubancat4
+```
+
+结果生成到 /images 中
+
+

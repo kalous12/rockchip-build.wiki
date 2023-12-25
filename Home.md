@@ -25,40 +25,9 @@
 9. 音频输出目前还有点问题，hdmi暂时没办法输出声音，耳机接口需要使用alsamixer配置才能正常输出音频
 10. u-boot启动加载图片的功能暂时没法实现
 
-
-
-## 环境构建
-点击下面链接跳转
-* [Building](https://github.com/kalous12/rockchip-build/wiki/Building)
-
-## 系统构建
-
-构建前请完成环境的构建
-
-### rk3568 - debian12系统构建
-
-To checkout the source and build:
-
-```
-git clone https://github.com/kalous12/rockchip-build.git 
-cd rockchip-build
-sudo ./build.sh --board=lubancat2
-```
-
-### rk3588 - debian12系统构建
-
-To checkout the source and build:
-
-```
-git clone https://github.com/kalous12/rockchip-build.git
-cd rockchip-build
-sudo ./build.sh --board=lubancat4
-```
-
-结果生成到 /images 中
-
 ## 镜像烧录
-加急编写中....
+---
+
 ### windows平台上SD卡烧录
 
 1. 需要准备一张大于8G的内存卡
@@ -223,6 +192,11 @@ sudo ./build.sh --board=lubancat4
 =======================================================
 
 ```
+
+
+## 环境构建
+点击下面链接跳转
+* [Building](https://github.com/kalous12/rockchip-build/wiki/Building)
 
 ## 未来计划
 ---
