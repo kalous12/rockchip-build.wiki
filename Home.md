@@ -3,7 +3,8 @@
 ## 前言
 
 ### 目的
-----
+
+---
 
 1. 野火鲁班猫官方推荐的固件是 debian10 和 debian11 , 目前对于debian12来说有点老旧，因此，选用了debian12作为的根文件系统。
 2. rk356x对于的内核版本是4.19.232 比较老旧，目前rk正在维护的内核是5.10 和 6.1 为了兼顾稳定，所以选用了5.10作为系统的内核。
@@ -13,7 +14,9 @@
 6. 关于系统部分的话，boot目录使用fat格式，为的是在sd卡烧录中可以修改sd卡中的内容，从而修改自己的更改
 
 ### 问题
-----
+
+---
+
 1. 目前wifi还有问题，没办法直接用nmtui，ow没有网口，相当于0w不能直接用
 2. 猫0n的网口还存在问题，设备树还待调整，0n的朋友要等等才能用
 3. 系统构建还需要调整，一开始是以lubancat2为目的做的，编译流程还需要优化
@@ -24,6 +27,46 @@
 8. rk356x的gpu目前还没有默认配置为最大频率，使用的是自动频率
 9. 音频输出目前还有点问题，hdmi暂时没办法输出声音，耳机接口需要使用alsamixer配置才能正常输出音频
 10. u-boot启动加载图片的功能暂时没法实现
+
+## 镜像说明
+---
+链接：https://pan.baidu.com/s/1qQ61hmliO9hR8lik8gMROw?pwd=8888 
+提取码：8888
+
+![badiyun-1.png](picture/image_baidu/badiyun-1.png "badiyun-1.png")
+
+- ``镜像`` : 存放着鲁班猫运行所需要的镜像
+- ``工具`` : 存放有一些软件用来给鲁班猫烧录使用
+  
+
+### 工具
+---
+![badiyun-tools.png](picture/image_baidu/badiyun-tools.png "badiyun-tools.png")
+
+- ``balenaEtcher-Setup-1.18.4.exe`` : sd卡烧录镜像的工具
+- ``DriverAssitant v5.11.zip`` : 瑞芯微usb驱动
+- ``win32diskimager-1.0.0-installexe`` : sd卡烧录镜像的工具
+- ``镜像刷机方法.txt`` : emmc和sd卡的烧录方法，抄rk3588s ubuntu22.04的
+- ``RKDevTool v3.15 for window.zip`` : emmc烧录镜像工具·
+- ``rufus-4.3.exe`` : sd卡烧录镜像的工具（推荐使用）
+
+### 镜像
+---
+![badiyun-2.png](picture/image_baidu/badiyun-2.png "badiyun-2.png")
+
+- 镜像中会有日期，每个日期对应着不同时间发表的
+
+![badiyun-3.png](picture/image_baidu/badiyun-3.png "badiyun-3.png")
+
+- ``rk3588`` : 给鲁班猫4用的
+- ``rk356x`` : 给带有rk3566,rk3568的板子用的
+
+![badiyun-4.png](picture/image_baidu/badiyun-4.png "badiyun-4.png")
+
+- ``server`` : 该镜像为不带桌面的镜像
+- ``desktop`` : 该镜像为带桌面的镜像
+
+
 
 ## 镜像烧录
 ---
@@ -39,39 +82,38 @@
 1. 先把镜像下载
 2. 解压镜像
 3. 打开rufus
-   
-----
+
+---
 
 ![rufus-1](picture/sd-burn/rufus-1.png "rufus-1")
 
 4. 选择镜像
-   
+
 ---
 
 ![rufus-2](picture/sd-burn/rufus-2.png "rufus-2")
 
 5. 下载镜像
-   
+
 ---
 
 ![rufus-3](picture/sd-burn/rufus-3.png "rufus-3")
 
 6. 烧录成功
-----
+
+---
+
 烧录成功后就可以看到下面的情况(sd卡被格式化成两个分区，分区1是BOOT分区，能正常打开，分区2是文件系统分区不能直接打开)
 
 ![file](picture/sd-burn/file.png "file")
 
-
 7. boot分区内容物如下
------
 
-
-
+---
 
 ### windows平台上emmc烧录
 
-----
+---
 
 1. 需要准备一个大于或等于8G的emmc的鲁班猫板卡
 2. 瑞芯微的驱动和瑞芯微的烧录工具
@@ -81,7 +123,7 @@
 
 1. 先把镜像下载
 2. 解压镜像
-3. 打开``DriverAssitant_v5.11.zip``软件，先卸载驱动
+3. 打开 ``DriverAssitant_v5.11.zip``软件，先卸载驱动
 
 ![DriverAssitant-1](picture/emmc-burn/DriverAssitant-1.png "DriverAssitant-1")
 
@@ -90,57 +132,122 @@
 ![DriverAssitant-2](picture/emmc-burn/DriverAssitant-2.png "DriverAssitant-2")
 
 5. 让板子进入maskrom模式 （如果不懂，去鲁班猫快速使用手册中烧录镜像的章节中学习）
-6. 下载并解压``RKDevTool_v3.15_for_window.zip``
+6. 下载并解压 ``RKDevTool_v3.15_for_window.zip``
 
 ![emmc-burn-1](picture/emmc-burn/emmc-burn-1.png "emmc-burn-1")
 
 7. 选取对应的文件（miniloader）
-   
+
 ![emmc-burn-2](picture/emmc-burn/emmc-burn-2.png "emmc-burn-2")
 
 8. 选取镜像
 
 ![emmc-burn-3](picture/emmc-burn/emmc-burn-3.png "emmc-burn-3")
-   
-9.  点击``执行``进行烧录
+
+9. 点击 ``执行``进行烧录
 
 > 如果烧录不成功可以重复尝试
 
 ## 系统演示
 
 ### 系统使用
------
+
+---
 
 > root用户
 >
 > 用户名：root
-> 
+>
 > 密码：root
 
-----
+---
 
 > cat用户
 >
 > 用户名：cat
-> 
+>
 > 密码：temppwd
 
-
-
-
 ### 桌面系统演示
-----
+
+---
+
 1. 锁屏解锁演示
-2. 窗口拖动演示
-3. 终端演示
-4. 文档功能演示
-5. 浏览器功能演示
-6. ffmpeg演示
+
+![lock-1](picture/login/lock-1.png "lock-1")
+
+- 桌面端镜像会显示出出一个蓝色的框，该框为用户登录的框
+- 点击之后右下角会有个齿轮的图案
+
+![lock-3](picture/login/lock-3.png "lock-3")
+
+- 齿轮是用来切换不同的桌面端以及不同的渲染器
+
+![lock-2](picture/login/lock-2.png "lock-2")
+
+- ``GNOME`` : 为最新的gnome桌面风格
+- ``GNOME Classic`` : 为经典版的gnome桌面风格
+- ``on Xorg`` ： 为使用X11渲染桌面，不选是使用wayland作为渲染桌面
+
+
+输入密码``temppwd``,即可进入桌面，如图下
+
+![desktop](picture/desktop/desktop.png "desktop")
+
+- 进入设置查看系统信息
+
+![system-information-2](picture/desktop/system-information-2.png "system-information-2")
+
+可以看到下面的信息
+
+- 设备名称为``lubancat``
+- 内存大小为``1.9GB``
+- 图形渲染器为``Mali-G52 r1(Panfrost)/ Software Rendering / Mali-G52 r1(Panfrost)`` 其中包括了硬件GPU渲染以及CPU渲染
+- 硬盘大小为``31.3 GB``
+- 系统名称为``Debian GNU/Linux12(bookworm)``，系统架构是``64位``的
+- gonme桌面的版本是``43.9``
+- 窗口渲染系统是``Wayland``
+
+1. 窗口拖动演示
+2. 终端演示
+3. 文档功能演示
+4. 浏览器功能演示
+5. ffmpeg
+
+```
+root@lubancat:~# ffmpeg -codecs | grep rkmpp
+ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 12 (Debian 12.2.0-14)
+  configuration: --enable-ladspa --enable-libaom --enable-libass --enable-libbluray --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libjack --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-libpulse --enable-librabbitmq --enable-librist --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-libzvbi --enable-lv2 --enable-openal --enable-opengl --enable-version3 --enable-rkmpp --enable-sdl2 --disable-sndio --enable-pocketsphinx --enable-librsvg --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-libx264 --enable-libplacebo --prefix=/usr --enable-gpl --enable-shared
+  WARNING: library configuration mismatch
+  swresample  configuration: --prefix=/usr --extra-version=0+deb12u1 --toolchain=hardened --libdir=/usr/lib/aarch64-linux-gnu --incdir=/usr/include/aarch64-linux-gnu --arch=arm64 --enable-gpl --disable-stripping --enable-gnutls --enable-ladspa --enable-libaom --enable-libass --enable-libbluray --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libjack --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-libpulse --enable-librabbitmq --enable-librist --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-libzvbi --enable-lv2 --enable-omx --enable-openal --enable-opencl --enable-opengl --enable-sdl2 --disable-sndio --enable-libjxl --enable-pocketsphinx --enable-librsvg --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-libx264 --enable-libplacebo --enable-librav1e --enable-shared
+  libavutil      58.  2.100 / 58.  2.100
+  libavcodec     60.  3.100 / 60.  3.100
+  libavformat    60.  3.100 / 60.  3.100
+  libavdevice    60.  1.100 / 60.  1.100
+  libavfilter     9.  3.100 /  9.  3.100
+  libswscale      7.  1.100 /  7.  1.100
+  libswresample   4. 10.100 /  4.  7.100
+  libpostproc    57.  1.100 / 57.  1.100
+ DEV.L. av1                  Alliance for Open Media AV1 (decoders: av1_rkmpp_decoder libdav1d libaom-av1 av1 ) (encoders: libaom-av1 libsvtav1 )
+ DEV.L. h263                 H.263 / H.263-1996, H.263+ / H.263-1998 / H.263 version 2 (decoders: h263_rkmpp_decoder h263 h263_v4l2m2m ) (encoders: h263 h263_v4l2m2m )
+ DEV.LS h264                 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (decoders: h264_rkmpp_decoder h264 h264_v4l2m2m ) (encoders: h264_rkmpp_encoder libx264 libx264rgb h264_v4l2m2m h264_vaapi )
+ DEV.L. hevc                 H.265 / HEVC (High Efficiency Video Coding) (decoders: hevc_rkmpp_decoder hevc hevc_v4l2m2m ) (encoders: hevc_rkmpp_encoder libx265 hevc_v4l2m2m hevc_vaapi )
+ DEV.L. mpeg1video           MPEG-1 video (decoders: mpeg1_rkmpp_decoder mpeg1video mpeg1_v4l2m2m )
+ DEV.L. mpeg2video           MPEG-2 video (decoders: mpeg2_rkmpp_decoder mpeg2video mpegvideo mpeg2_v4l2m2m ) (encoders: mpeg2video mpeg2_vaapi )
+ DEV.L. mpeg4                MPEG-4 part 2 (decoders: mpeg4_rkmpp_decoder mpeg4 mpeg4_v4l2m2m ) (encoders: mpeg4 libxvid mpeg4_v4l2m2m )
+ DEV.L. vp8                  On2 VP8 (decoders: vp8_rkmpp_decoder vp8 vp8_v4l2m2m libvpx ) (encoders: vp8_rkmpp_encoder libvpx vp8_v4l2m2m vp8_vaapi )
+ DEV.L. vp9                  Google VP9 (decoders: vp9_rkmpp_decoder vp9 vp9_v4l2m2m libvpx-vp9 ) (encoders: libvpx-vp9 vp9_vaapi )
+```
+
+- 可以看到移植的这个ffmpeg是具有rkmpp的硬件加速功能，可以实现对视频的编解码
+
 7. DDnet游戏展示
 
 ## 跑分测试
 
 ### rk356x - gpu跑分
+
 ---
 
 ```
@@ -193,12 +300,14 @@
 
 ```
 
-
 ## 环境构建
+
 点击下面链接跳转
+
 * [Building](https://github.com/kalous12/rockchip-build/wiki/Building)
 
 ## 未来计划
+
 ---
 
 * [Plan](https://github.com/kalous12/rockchip-build/wiki/plan)
