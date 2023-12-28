@@ -2,8 +2,13 @@
 
 ## 前言
 
-### 目的
+在线视频
 
+<iframe src="//player.bilibili.com/player.html?aid=452894290&bvid=BV14j411n7vV&cid=1383576425&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+
+视频地址：【[鲁班猫氛围赛第二期] 基于rk356x和rk3588的debian12系统演示】 https://www.bilibili.com/video/BV14j411n7vV/?share_source=copy_web&vd_source=542a2a5636c4dc8ecedd9cd569376bff
+
+### 目的
 ---
 
 1. 野火鲁班猫官方推荐的固件是 debian10 和 debian11 , 目前对于debian12来说有点老旧，因此，选用了debian12作为的根文件系统。
@@ -26,7 +31,8 @@
 7. 目前只发布了带桌面的系统，不带桌面的系统需要后续优化编译脚本后再重新推出
 8. rk356x的gpu目前还没有默认配置为最大频率，使用的是自动频率
 9. 音频输出目前还有点问题，hdmi暂时没办法输出声音，耳机接口需要使用alsamixer配置才能正常输出音频
-10. u-boot启动加载图片的功能暂时没法实现
+10. u-boot启动加载图片的功能暂时没法实现，后续会研究添加进去
+11. chroium浏览器目前还没支持ffmpeg的插件，后续会修改chroium为其添加ffmpeg插件，使浏览器播放视频更顺畅
 
 ## 镜像说明
 ---
@@ -208,27 +214,18 @@
 - gonme桌面的版本是``43.9``
 - 窗口渲染系统是``Wayland``
 
-1. 窗口拖动演示
-2. 终端演示
-3. 文档功能演示
-4. 浏览器功能演示
-5. ffmpeg
+2. 浏览器功能演示
+
+![chroium](picture/desktop/chroium.png "chroium")
+
+- 可以看到使用chroium时，内存和cpu的占用率会比较高，因此使用浏览器时，推荐使用2GB或者2GB内存以上的板子进行操作
+
+3. ffmpeg
 
 ```
 root@lubancat:~# ffmpeg -codecs | grep rkmpp
 ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers
   built with gcc 12 (Debian 12.2.0-14)
-  configuration: --enable-ladspa --enable-libaom --enable-libass --enable-libbluray --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libjack --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-libpulse --enable-librabbitmq --enable-librist --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-libzvbi --enable-lv2 --enable-openal --enable-opengl --enable-version3 --enable-rkmpp --enable-sdl2 --disable-sndio --enable-pocketsphinx --enable-librsvg --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-libx264 --enable-libplacebo --prefix=/usr --enable-gpl --enable-shared
-  WARNING: library configuration mismatch
-  swresample  configuration: --prefix=/usr --extra-version=0+deb12u1 --toolchain=hardened --libdir=/usr/lib/aarch64-linux-gnu --incdir=/usr/include/aarch64-linux-gnu --arch=arm64 --enable-gpl --disable-stripping --enable-gnutls --enable-ladspa --enable-libaom --enable-libass --enable-libbluray --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libjack --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-libpulse --enable-librabbitmq --enable-librist --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-libzvbi --enable-lv2 --enable-omx --enable-openal --enable-opencl --enable-opengl --enable-sdl2 --disable-sndio --enable-libjxl --enable-pocketsphinx --enable-librsvg --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-libx264 --enable-libplacebo --enable-librav1e --enable-shared
-  libavutil      58.  2.100 / 58.  2.100
-  libavcodec     60.  3.100 / 60.  3.100
-  libavformat    60.  3.100 / 60.  3.100
-  libavdevice    60.  1.100 / 60.  1.100
-  libavfilter     9.  3.100 /  9.  3.100
-  libswscale      7.  1.100 /  7.  1.100
-  libswresample   4. 10.100 /  4.  7.100
-  libpostproc    57.  1.100 / 57.  1.100
  DEV.L. av1                  Alliance for Open Media AV1 (decoders: av1_rkmpp_decoder libdav1d libaom-av1 av1 ) (encoders: libaom-av1 libsvtav1 )
  DEV.L. h263                 H.263 / H.263-1996, H.263+ / H.263-1998 / H.263 version 2 (decoders: h263_rkmpp_decoder h263 h263_v4l2m2m ) (encoders: h263 h263_v4l2m2m )
  DEV.LS h264                 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (decoders: h264_rkmpp_decoder h264 h264_v4l2m2m ) (encoders: h264_rkmpp_encoder libx264 libx264rgb h264_v4l2m2m h264_vaapi )
@@ -242,7 +239,103 @@ ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers
 
 - 可以看到移植的这个ffmpeg是具有rkmpp的硬件加速功能，可以实现对视频的编解码
 
-7. DDnet游戏展示
+- 除此之外还具有ffmpeg的转码能力
+
+- 当前存在一个3840x2160@25fps h265格式的视频
+
+```
+root@lubancat:/home/cat# ffprobe 4k_25fps_h265.mkv
+ffprobe version 6.0 Copyright (c) 2007-2023 the FFmpeg developers
+  built with gcc 12 (Debian 12.2.0-14)
+  Metadata:
+    MINOR_VERSION   : 512
+    COMPATIBLE_BRANDS: isomiso2avc1mp41
+    MAJOR_BRAND     : isom
+    ENCODER         : Lavf60.4.100
+  Duration: 00:00:20.40, start: 0.000000, bitrate: 13579 kb/s
+  Stream #0:0: Video: hevc (Main), yuv420p(tv, bt709, progressive), 3840x2160 [SAR 1:1 DAR 16:9], 25 fps, 25 tbr, 1k tbn (default)
+    Metadata:
+      HANDLER_NAME    : VideoHandler
+      VENDOR_ID       : [0][0][0][0]
+      ENCODER         : Lavc60.6.101 hevc_qsv
+      DURATION        : 00:00:20.400000000
+[hevc_rkmpp_decoder @ 0xaaaab3354960] Picture format is yuv420p.
+```
+- 使用下列命令进行对视频的编解码
+
+```
+cat@lubancat:~$ ffmpeg -i 4k_25fps_h265.mkv -c:v h264 4k_25fps_h264.mkv
+ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 12 (Debian 12.2.0-14)
+Input #0, matroska,webm, from '4k_25fps_h265.mkv':
+  Metadata:
+    MINOR_VERSION   : 512
+    COMPATIBLE_BRANDS: isomiso2avc1mp41
+    MAJOR_BRAND     : isom
+    ENCODER         : Lavf60.4.100
+  Duration: 00:00:20.40, start: 0.000000, bitrate: 13579 kb/s
+  Stream #0:0: Video: hevc (Main), yuv420p(tv, bt709, progressive), 3840x2160 [SAR 1:1 DAR 16:9], 25 fps, 25 tbr, 1k tbn (default)
+    Metadata:
+      HANDLER_NAME    : VideoHandler
+      VENDOR_ID       : [0][0][0][0]
+      ENCODER         : Lavc60.6.101 hevc_qsv
+      DURATION        : 00:00:20.400000000
+[hevc_rkmpp_decoder @ 0xaaaac58dd480] Picture format is nv12.
+Stream mapping:
+  Stream #0:0 -> #0:0 (hevc (hevc_rkmpp_decoder) -> h264 (h264_rkmpp_encoder))
+Press [q] to stop, [?] for help
+[hevc_rkmpp_decoder @ 0xaaaac58dd480] Decoder noticed an info change
+[h264_rkmpp_encoder @ 0xaaaac58de710] Picture format is nv12.
+[h264_rkmpp_encoder @ 0xaaaac58de710] Rate Control mode is set to CBR
+[h264_rkmpp_encoder @ 0xaaaac58de710] Bitrate Target/Min/Max is set to 6000000/5625000/6375000
+[h264_rkmpp_encoder @ 0xaaaac58de710] Profile is set to HIGH
+[h264_rkmpp_encoder @ 0xaaaac58de710] 8x8 Transform is enabled
+[h264_rkmpp_encoder @ 0xaaaac58de710] Level is set to 0
+[h264_rkmpp_encoder @ 0xaaaac58de710] Coder is set to CABAC
+[h264_rkmpp_encoder @ 0xaaaac58de710] Quality Min/Max is set to 50%(Quant=30) / 100%(Quant=10)
+Output #0, matroska, to '4k_25fps_h264.mkv':
+  Metadata:
+    MINOR_VERSION   : 512
+    COMPATIBLE_BRANDS: isomiso2avc1mp41
+    MAJOR_BRAND     : isom
+    encoder         : Lavf60.3.100
+  Stream #0:0: Video: h264 (High) (H264 / 0x34363248), nv12(tv, bt709, progressive), 3840x2160, q=2-31, 6000 kb/s, 25 fps, 1k tbn (default)
+    Metadata:
+      HANDLER_NAME    : VideoHandler
+      VENDOR_ID       : [0][0][0][0]
+      DURATION        : 00:00:20.400000000
+      encoder         : Lavc60.3.100 h264_rkmpp_encoder
+[h264_rkmpp_encoder @ 0xaaaac58de710] Reconfigured with w=3840, h=2160, format=nv12.
+frame=  509 fps= 18 q=-0.0 Lsize=   19461kB time=00:00:20.32 bitrate=7845.6kbits/s speed=0.709x
+video:19456kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.026206%
+```
+- 最终生成的文件
+
+```
+cat@lubancat:~$ ffprobe 4k_25fps_h264.mkv
+ffprobe version 6.0 Copyright (c) 2007-2023 the FFmpeg developers
+  built with gcc 12 (Debian 12.2.0-14)
+Input #0, matroska,webm, from '4k_25fps_h264.mkv':
+  Metadata:
+    MAJOR_BRAND     : isom
+    MINOR_VERSION   : 512
+    COMPATIBLE_BRANDS: isomiso2avc1mp41
+    ENCODER         : Lavf60.3.100
+  Duration: 00:00:20.36, start: 0.000000, bitrate: 7830 kb/s
+  Stream #0:0: Video: h264 (High), yuv420p(tv, bt709, progressive), 3840x2160, 25 fps, 25 tbr, 1k tbn (default)
+    Metadata:
+      HANDLER_NAME    : VideoHandler
+      VENDOR_ID       : [0][0][0][0]
+      ENCODER         : Lavc60.3.100 h264_rkmpp_encoder
+      DURATION        : 00:00:20.360000000
+[h264_rkmpp_decoder @ 0xaaab1ea24280] Picture format is yuv420p.
+
+```
+
+4. DDnet游戏展示
+
+- 目前知道一款为ddnet的游戏，该游戏需要gpu驱动才能流畅游玩，如果使用纯cpu渲染是会十分的卡顿的
+- 可以看视频获得更详细的说明
 
 ## 跑分测试
 
