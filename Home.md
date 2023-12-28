@@ -2,10 +2,6 @@
 
 ## 前言
 
-在线视频
-
-<iframe src="//player.bilibili.com/player.html?aid=452894290&bvid=BV14j411n7vV&cid=1383576425&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
-
 视频地址：【[鲁班猫氛围赛第二期] 基于rk356x和rk3588的debian12系统演示】 https://www.bilibili.com/video/BV14j411n7vV/?share_source=copy_web&vd_source=542a2a5636c4dc8ecedd9cd569376bff
 
 ### 目的
